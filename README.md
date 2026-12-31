@@ -1,18 +1,20 @@
-Hospital Management System
+# Hospital-Management-System
 
-Project Overview
+DSA Lab Project II - Hospital Management System in C++
+
+## Project Overview
 
 The Hospital Management System is a C++ based project developed for the Data Structures and Algorithms Lab. It helps manage patient records and hospital operations using different data structures.
 
-Group Members
+## Group Members
 
-1. [Member 1 Name] - [GitHub Username]
-2. [Member 2 Name] - [GitHub Username]
-3. [Member 3 Name] - [GitHub Username]
-4. [Member 4 Name] - [GitHub Username]
-5. [Member 5 Name] - [GitHub Username]
+1. Abdul Moiz Khan - @moizkhan312006-hash
+2. Aayan Tahir - @aayaannnn
+3. Irsa Ishfaq - @irsa7-stack
+4. Zainab Nadeem - @zainabnadeemm
+5. Maryem Abeeha Rehan - @maryemabeeha
 
-Project Features
+## Project Features
 
 * Patient Management using Linked List
 * Patient Searching and Deletion
@@ -23,20 +25,20 @@ Project Features
 * Patient Records using Binary Search Tree
 * Doctor and Room Management
 
-Technologies Used
+## Technologies Used
 
 * C++
 * Data Structures and Algorithms
 
-File Structure
+## File Structure
 
 * main.cpp - Complete source code
 * README.md - Project documentation
 
-How to Compile and Run
+## How to Compile and Run
 
 1. Open the project folder in a C++ IDE or terminal.
-2. Compile the source code using a C++ compiler:
+2. Compile the source code:
 
 g++ main.cpp -o hospital
 
@@ -48,6 +50,6 @@ On Windows, run:
 
 hospital.exe
 
-Course
+## Course
 
 Data Structures and Algorithms Lab - Project II

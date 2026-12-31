@@ -1,138 +1,140 @@
-// ================= BINARY SEARCH TREE =================
+#include <iostream>
+#include "PatientBST.h"
+using namespace std;
 
-class PatientBST {
-public:
-    TreeNode* root;
+// Constructor
+PatientBST::PatientBST() {
+    root = NULL;
+}
 
-    PatientBST() {
-        root = NULL;
+// Insert
+TreeNode* PatientBST::insert(TreeNode* node, int id) {
+    if (node == NULL) {
+        TreeNode* newNode = new TreeNode;
+        newNode->id = id;
+        newNode->left = NULL;
+        newNode->right = NULL;
+        return newNode;
     }
 
-    TreeNode* insert(TreeNode* node, int id) {
-        if (node == NULL) {
-            TreeNode* newNode = new TreeNode;
+    if (id < node->id)
+        node->left = insert(node->left, id);
+    else if (id > node->id)
+        node->right = insert(node->right, id);
 
-            newNode->id = id;
-            newNode->left = NULL;
-            newNode->right = NULL;
+    return node;
+}
 
-            return newNode;
-        }
+// Search
+bool PatientBST::search(TreeNode* node, int id) {
+    if (node == NULL)
+        return false;
 
-        if (id < node->id) {
-            node->left = insert(node->left, id);
-        }
-        else if (id > node->id) {
-            node->right = insert(node->right, id);
-        }
+    if (node->id == id)
+        return true;
 
-        return node;
+    if (id < node->id)
+        return search(node->left, id);
+
+    return search(node->right, id);
+}
+
+// Inorder
+void PatientBST::inorder(TreeNode* node) {
+    if (node != NULL) {
+        inorder(node->left);
+        cout << node->id << " ";
+        inorder(node->right);
     }
+}
 
-    bool search(TreeNode* node, int id) {
-        if (node == NULL)
-            return false;
-
-        if (node->id == id)
-            return true;
-
-        if (id < node->id)
-            return search(node->left, id);
-
-        return search(node->right, id);
+// Preorder
+void PatientBST::preorder(TreeNode* node) {
+    if (node != NULL) {
+        cout << node->id << " ";
+        preorder(node->left);
+        preorder(node->right);
     }
+}
 
-    void inorder(TreeNode* node) {
-        if (node != NULL) {
-            inorder(node->left);
-            cout << node->id << " ";
-            inorder(node->right);
-        }
+// Postorder
+void PatientBST::postorder(TreeNode* node) {
+    if (node != NULL) {
+        postorder(node->left);
+        postorder(node->right);
+        cout << node->id << " ";
     }
+}
 
-    void preorder(TreeNode* node) {
-        if (node != NULL) {
-            cout << node->id << " ";
-            preorder(node->left);
-            preorder(node->right);
-        }
-    }
+// Find Minimum
+TreeNode* PatientBST::findMin(TreeNode* node) {
+    while (node != NULL && node->left != NULL)
+        node = node->left;
 
-    void postorder(TreeNode* node) {
-        if (node != NULL) {
-            postorder(node->left);
-            postorder(node->right);
-            cout << node->id << " ";
-        }
-    }
+    return node;
+}
 
-    TreeNode* findMin(TreeNode* node) {
-        while (node != NULL && node->left != NULL) {
-            node = node->left;
-        }
+// Delete Node
+TreeNode* PatientBST::deleteNode(TreeNode* node, int id) {
+    if (node == NULL)
+        return NULL;
 
-        return node;
-    }
-
-    TreeNode* deleteNode(TreeNode* node, int id) {
-        if (node == NULL)
-            return NULL;
-
-        if (id < node->id) {
-            node->left = deleteNode(node->left, id);
-        }
-        else if (id > node->id) {
-            node->right = deleteNode(node->right, id);
-        }
-        else {
-            if (node->left == NULL) {
-                TreeNode* temp = node->right;
-                delete node;
-                return temp;
-            }
-            else if (node->right == NULL) {
-                TreeNode* temp = node->left;
-                delete node;
-                return temp;
-            }
-
-            TreeNode* temp = findMin(node->right);
-
-            node->id = temp->id;
-
-            node->right = deleteNode(node->right, temp->id);
-        }
-
-        return node;
-    }
-
-    void displaySorted() {
-        cout << "Patient IDs in sorted order: ";
-        inorder(root);
-        cout << endl;
-    }
-
-    void displayPreorder() {
-        cout << "BST Preorder Traversal: ";
-        preorder(root);
-        cout << endl;
-    }
-
-    void displayPostorder() {
-        cout << "BST Postorder Traversal: ";
-        postorder(root);
-        cout << endl;
-    }
-
-    void destroy(TreeNode* node) {
-        if (node != NULL) {
-            destroy(node->left);
-            destroy(node->right);
+    if (id < node->id)
+        node->left = deleteNode(node->left, id);
+    else if (id > node->id)
+        node->right = deleteNode(node->right, id);
+    else {
+        if (node->left == NULL) {
+            TreeNode* temp = node->right;
             delete node;
+            return temp;
         }
+        else if (node->right == NULL) {
+            TreeNode* temp = node->left;
+            delete node;
+            return temp;
+        }
+
+        TreeNode* temp = findMin(node->right);
+        node->id = temp->id;
+        node->right = deleteNode(node->right, temp->id);
     }
 
-    ~PatientBST() {
-        destroy(root);
+    return node;
+}
+
+// Display Sorted
+void PatientBST::displaySorted() {
+    cout << "Patient IDs in sorted order: ";
+    inorder(root);
+    cout << endl;
+}
+
+// Display Preorder
+void PatientBST::displayPreorder() {
+    cout << "BST Preorder Traversal: ";
+    preorder(root);
+    cout << endl;
+}
+
+// Display Postorder
+void PatientBST::displayPostorder() {
+    cout << "BST Postorder Traversal: ";
+    postorder(root);
+    cout << endl;
+}
+
+// Destroy Tree
+void PatientBST::destroy(TreeNode* node) {
+    if (node != NULL) {
+        destroy(node->left);
+        destroy(node->right);
+        delete node;
     }
-};
+}
+
+// Destructor
+PatientBST::~PatientBST() {
+    destroy(root);
+    root = NULL;
+}

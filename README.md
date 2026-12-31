@@ -1,70 +1,55 @@
+# Hospital-Management-System
 
-// ================= STACK =================
+DSA Lab Project II - Hospital Management System in C++
 
-class ActionStack {
-    string actions[100];
-    int top;
+## Project Overview
 
-public:
-    ActionStack() {
-        top = -1;
-    }
+The Hospital Management System is a C++ based project developed for the Data Structures and Algorithms Lab. It helps manage patient records and hospital operations using different data structures.
 
-    bool isEmpty() {
-        return top == -1;
-    }
+## Group Members
 
-    bool isFull() {
-        return top == 99;
-    }
+1. Abdul Moiz Khan - @moizkhan312006-hash
+2. Aayan Tahir - @aayaannnn
+3. Irsa Ishfaq - @irsa7-stack
+4. Zainab Nadeem - @zainabnadeemm
+5. Maryem Abeeha Rehan - @maryemabeeha
 
-    void push(string action) {
-        if (isFull()) {
-            cout << "Action stack is full.\n";
-            return;
-        }
+## Project Features
 
-        actions[++top] = action;
+* Patient Management using Linked List
+* Patient Searching and Deletion
+* Sorting Patient Records
+* Waiting Queue Management
+* Emergency Priority Queue
+* Recent Actions using Stack
+* Patient Records using Binary Search Tree
+* Doctor and Room Management
 
-        cout << "Action pushed successfully!\n";
-    }
+## Technologies Used
 
-    void pop() {
-        if (isEmpty()) {
-            cout << "No recent actions available.\n";
-            return;
-        }
+* C++
+* Data Structures and Algorithms
 
-        cout << "Last action removed: "
-             << actions[top] << endl;
+## File Structure
 
-        top--;
-    }
+* main.cpp - Complete source code
+* README.md - Project documentation
 
-    void peek() {
-        if (isEmpty()) {
-            cout << "Stack is empty.\n";
-            return;
-        }
+## How to Compile and Run
 
-        cout << "Top action: " << actions[top] << endl;
-    }
+1. Open the project folder in a C++ IDE or terminal.
+2. Compile the source code:
 
-    void display() {
-        if (isEmpty()) {
-            cout << "No actions recorded.\n";
-            return;
-        }
+g++ main.cpp -o hospital
 
-        cout << "\n===== RECENT ACTIONS =====\n";
+3. Run the program:
 
-        for (int i = top; i >= 0; i--) {
-            cout << actions[i] << endl;
-        }
-    }
+./hospital
 
-    void clearStack() {
-        top = -1;
-        cout << "Action history cleared successfully!\n";
-    }
-};
+On Windows, run:
+
+hospital.exe
+
+## Course
+
+Data Structures and Algorithms Lab - Project II
